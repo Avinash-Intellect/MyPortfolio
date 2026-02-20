@@ -1,0 +1,73 @@
+# Free Deployment Guide for Next.js Project (Sequence Portfolio)
+
+The easiest and most optimized way to deploy a Next.js application for free is using **Vercel**, the creators of Next.js. Here are the step-by-step instructions to get your portfolio live for free.
+
+## Prerequisites
+1. A **GitHub** account (free).
+2. A **Vercel** account (free - sign up at https://vercel.com using your GitHub account).
+3. Your project code must be pushed to a GitHub repository.
+
+---
+
+## Step 1: Push Your Code to GitHub
+If your code isn't already on GitHub:
+1. Go to https://github.com and create a new public or private repository (e.g., named `sequence-portfolio`). Do not initialize it with a README.
+2. Open your terminal in VS Code (in the `sequence` folder) and run the following commands:
+   ```bash
+   git init
+   git add .
+   git commit -m "Initial commit"
+   git branch -M main
+   git remote add origin https://github.com/YourUsername/sequence-portfolio.git
+   git push -u origin main
+   ```
+   *(Make sure to replace the GitHub URL with your actual repository URL)*
+
+---
+
+## Step 2: Import Your Project to Vercel
+1. Go to your Vercel Dashboard: https://vercel.com/dashboard
+2. Click on the **"Add New..."** button and select **"Project"**.
+3. Under "Import Git Repository", find the repository you just created (`sequence-portfolio`) and click **"Import"**.
+   - *Note: If you don't see your repository, you may need to click "Adjust GitHub App Permissions" to give Vercel access to it.*
+
+---
+
+## Step 3: Configure Project Settings (Optional)
+Vercel automatically detects that your project is built with Next.js, so the default settings are usually perfect.
+- **Framework Preset**: Next.js
+- **Build Command**: `npm run build`
+- **Output Directory**: `.next`
+- **Environment Variables**: If you have any API keys or secrets in a `.env.local` file, expand the "Environment Variables" section and copy them here. (For this specific portfolio, if you only have static content and no secret keys, you can skip this).
+
+---
+
+## Step 4: Deploy!
+1. Click the **"Deploy"** button.
+2. Vercel will now build your project. This process usually takes 2-3 minutes.
+3. You will see a "Congratulations!" screen containing the live URL of your deployed website.
+
+---
+
+## Step 5: Customizing Your Domain (Optional but Recommended)
+By default, Vercel gives you a free domain like `sequence-portfolio.vercel.app`.
+If you want to change it or add a custom domain later:
+1. Go to your project dashboard on Vercel.
+2. Click on **"Settings"** and then **"Domains"**.
+3. Here you can edit the Vercel-provided domain or add a custom domain you own.
+
+---
+
+## How Updates Work (Continuous Integration)
+Since your project is linked to GitHub, Vercel will **automatically deploy** any new changes you push.
+Whenever you want to update your live website:
+1. Make changes in your code.
+2. Run:
+   ```bash
+   git add .
+   git commit -m "Updated some features"
+   git push
+   ```
+3. Vercel will automatically detect the new commit and update your live site within a couple of minutes!
+
+Enjoy your live portfolio!
