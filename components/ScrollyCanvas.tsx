@@ -13,18 +13,34 @@ export default function ScrollyCanvas({ scrollYProgress }: { scrollYProgress: Mo
     // Preload images
     useEffect(() => {
         const loadImages = async () => {
-            const loadedImages: HTMLImageElement[] = [];
-            for (let i = 0; i < frameCount; i++) {
+            const loadedImages: HTMLImageElement[] = new Array(frameCount);
+            
+            // 1. Load the first frame immediately so the screen isn't blank
+            const firstImg = new Image();
+            firstImg.src = `/sequence/frame_000.png`;
+            await new Promise((resolve) => {
+                firstImg.onload = resolve;
+                firstImg.onerror = resolve;
+            });
+            loadedImages[0] = firstImg;
+            setImages([...loadedImages]);
+            setLoaded(true);
+
+            // 2. Load the remaining frames in parallel
+            const promises = [];
+            for (let i = 1; i < frameCount; i++) {
                 const img = new Image();
                 img.src = `/sequence/frame_${i.toString().padStart(3, "0")}.png`;
-                await new Promise((resolve, reject) => {
-                    img.onload = resolve;
-                    img.onerror = reject;
-                });
-                loadedImages.push(img);
+                promises.push(new Promise((resolve) => {
+                    img.onload = () => {
+                        loadedImages[i] = img;
+                        resolve(null);
+                    };
+                    img.onerror = resolve;
+                }));
             }
-            setImages(loadedImages);
-            setLoaded(true);
+            await Promise.all(promises);
+            setImages([...loadedImages]);
         };
         loadImages();
     }, []);
@@ -93,9 +109,7 @@ export default function ScrollyCanvas({ scrollYProgress }: { scrollYProgress: Mo
     return (
         <div className="fixed inset-0 w-full overflow-hidden">
             {!loaded && (
-                <div className="absolute inset-0 flex items-center justify-center text-white/50 animate-pulse bg-[#140518] z-50">
-                    Loading sequence...
-                </div>
+                <div className="absolute inset-0 bg-[#140518] z-50" />
             )}
             <canvas
                 ref={canvasRef}

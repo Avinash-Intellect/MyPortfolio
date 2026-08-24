@@ -58,36 +58,43 @@ export const projects: Project[] = [
     },
     {
         id: 3,
-        title: "Autonomous AI Research Agent",
-        description: "Multi-agent AI system capable of autonomous web research, data extraction, and structured report generation using advanced reasoning workflows.",
+        title: "DeepShield – Deepfake Detection System",
+        description: "CNN-based deepfake detection model built with TensorFlow; improved classification accuracy through custom preprocessing pipelines.",
         image: "/projects/project-3.png",
-        problem: "Market research is time-consuming and manual. Analysts spend days gathering data points from various sources before they can begin analysis.",
-        solution: "An autonomous agent that accepts a research topic, plans a search strategy, browses multiple sources, verifies facts, and compiles a comprehensive report with sources.",
+        diagram: "/projects/diagram-3.png",
+        video: "/projects/DeepShield.mp4",
+        githubLink: "https://github.com/Avinash-Intellect/DeepShield",
+        problem: "With the rise of highly realistic synthetic media, detecting deepfakes has become a critical challenge for preventing misinformation and digital identity theft.",
+        solution: "A robust deepfake detection model built using Convolutional Neural Networks (CNNs). It leverages custom preprocessing pipelines, extensive data augmentation, and transfer learning to reliably classify authentic versus manipulated media.",
         features: [
-            "Autonomous Web Browsing",
-            "Fact Verification Loop",
-            "Structured Data Extraction",
-            "Export to PDF/CSV"
+            "CNN-based Architecture",
+            "Custom Preprocessing Pipelines",
+            "Data Augmentation",
+            "Transfer Learning for Generalization"
         ],
-        techStack: ["Python", "Selenium", "AutoGPT", "Redis", "Celery"],
-        challenges: "Handling anti-bot measures and dynamic DOM structures on different websites demanded a robust, adaptive scraping engine.",
-        results: "Automated the generation of competitor analysis reports, reducing turnaround time from 3 days to 4 hours."
+        techStack: ["Python", "TensorFlow", "Deep Learning", "Computer Vision", "CNN"],
+        challenges: "Training a model that generalizes well across various unseen deepfake generation techniques was challenging. It required meticulously applying data augmentation and tuning transfer learning on large image datasets to achieve robust detection capabilities.",
+        results: "Successfully improved classification accuracy on diverse datasets, resulting in a highly reliable model capable of detecting sophisticated synthetic media manipulations."
     },
     {
         id: 4,
-        title: "AI Career Intelligence Platform",
-        description: "AI-driven system that analyzes resumes, evaluates skill readiness, and generates personalized career roadmaps using LLM-based intelligence.",
+        title: "Suraksha Sathi",
+        description: "AI-powered cybersecurity assistant that analyzes suspicious URLs, scam messages, and images to detect potential threats and provide multilingual safety recommendations.",
         image: "/projects/project-4.png",
-        problem: "Job seekers often struggle to understand why they are rejected or what specific skills they lack for their dream roles.",
-        solution: "A platform that parses resumes against job market trends. It identifies skill gaps and generates a step-by-step roadmap including course recommendations and project ideas.",
+        diagram: "/projects/diagram-4.png",
+        video: "https://www.youtube.com/embed/3IUZkIgZ4zY",
+        githubLink: "https://github.com/singhkalpana2523-hue/SurakshaSathi-AI",
+        problem: "Users often struggle to identify phishing URLs, scam messages, and fraudulent content, especially when scams are presented in regional languages such as Hindi and Gujarati.",
+        solution: "A multilingual AI cybersecurity assistant that combines URL risk analysis, OCR, LLM-based threat analysis, and RAG to identify potential scams and explain security risks in a simple, actionable way.",
         features: [
-            "Resume Parsing & Scoring",
-            "Skill Gap Analysis",
-            "Dynamic Career Roadmap",
-            "Market Trend Insights"
+            "URL Threat Analysis",
+            "AI-Powered Scam Detection",
+            "OCR-Based Image Analysis",
+            "Multilingual Scam Detection",
+            "RAG-Based Cybersecurity Knowledge"
         ],
-        techStack: ["Next.js", "GraphQL", "Neo4j", "Scikit-learn", "AWS Lambda"],
-        challenges: "Mapping non-standardized job titles and skills to a common ontology required building a custom knowledge graph.",
-        results: "Users reported a 3x increase in interview callbacks after tailoring their profiles based on the platform's recommendations."
+        techStack: ["React.js", "FastAPI", "Python", "Gemini", "Groq", "PaddleOCR", "MongoDB", "RAG"],
+        challenges: "Building reliable scam detection required combining rule-based URL analysis with AI reasoning. Supporting multilingual scam content and extracting text from images using OCR also required optimizing the analysis pipeline for accuracy and response time.",
+        results: "Built a working cybersecurity assistant capable of analyzing suspicious URLs, text, and images while providing AI-generated risk assessments, red flags, and actionable recommendations in a multilingual environment."
     },
 ];
